@@ -1,21 +1,11 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
-const isProtectedRoute = createRouteMatcher([
-    '/dashboard(.*)',
-    '/account(.*)',
-]);
-
-export default clerkMiddleware(async (auth, req) => {
-    if (isProtectedRoute(req)) {
-        const { userId } = await auth();
-        if (!userId) {
-            const url = new URL('/', req.url);
-            url.searchParams.set('openAuth', 'true');
-            return NextResponse.redirect(url);
-        }
-    }
-});
+// Simplified middleware without authentication
+export function middleware(request: NextRequest) {
+    // Add any custom middleware logic here if needed
+    return NextResponse.next();
+}
 
 export const config = {
     matcher: [

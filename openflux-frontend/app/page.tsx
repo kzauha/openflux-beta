@@ -7,7 +7,6 @@ import {
   SiBinance, SiCoinbase, SiOkx, SiBitcoin, SiEthereum,
   SiSolana, SiTether, SiCardano, SiDogecoin
 } from 'react-icons/si';
-import { SignedIn, SignedOut } from "@clerk/nextjs";
 
 import ColorBends from "@/components/ColorBends";
 import LogoLoop from "@/components/LogoLoop";
@@ -84,23 +83,19 @@ export default function OpenFluxLanding() {
           </div>
 
           <div className="flex items-center gap-8">
-            <SignedOut>
-              <button
-                onClick={() => setAuthDialogOpen(true)}
-                className="text-ls font-normal text-white/40 hover:text-white transition-colors"
-              >
-                Login
-              </button>
-              <button
-                onClick={() => setAuthDialogOpen(true)}
-                className="px-6 py-2 bg-white text-[#060010] text-ls font-normal rounded-full hover:bg-white/90 transition-all"
-              >
-                Start Free
-              </button>
-            </SignedOut>
-            <SignedIn>
-              <UserMenu />
-            </SignedIn>
+            <button
+              onClick={() => setAuthDialogOpen(true)}
+              className="text-ls font-normal text-white/40 hover:text-white transition-colors"
+            >
+              Login
+            </button>
+            <button
+              onClick={() => setAuthDialogOpen(true)}
+              className="px-6 py-2 bg-white text-[#060010] text-ls font-normal rounded-full hover:bg-white/90 transition-all"
+            >
+              Start Free
+            </button>
+            <UserMenu />
           </div>
         </div>
       </nav>

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useSignIn } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import {
     Dialog,
@@ -18,28 +17,19 @@ interface AuthDialogProps {
 }
 
 export default function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
-    const { signIn } = useSignIn();
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
     const handleGoogleSignIn = async () => {
-        if (!signIn) return;
-
         setLoading(true);
         setError('');
 
-        try {
-            await signIn.authenticateWithRedirect({
-                strategy: 'oauth_google',
-                redirectUrl: '/sso-callback',
-                redirectUrlComplete: '/dashboard',
-            });
-        } catch (err: any) {
-            console.error('Google sign in error:', err);
-            setError('Failed to sign in with Google. Please try again.');
-            setLoading(false);
-        }
+        // TODO: Implement your own authentication logic here
+        // For now, just redirect to dashboard
+        setTimeout(() => {
+            router.push('/dashboard');
+        }, 1000);
     };
 
     return (

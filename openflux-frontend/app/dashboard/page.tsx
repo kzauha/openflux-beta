@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { useUser } from '@clerk/nextjs';
 import {
     Paperclip,
     ArrowUp,
@@ -42,7 +41,14 @@ type Message = {
 };
 
 export default function DashboardPage() {
-    const { user } = useUser();
+    // TODO: Replace with your own user state management
+    const user = {
+        id: 'demo-user',
+        fullName: 'Demo User',
+        firstName: 'Demo',
+        lastName: 'User'
+    };
+
     const [inputValue, setInputValue] = useState('');
     const [messages, setMessages] = useState<Message[]>([]);
     const [isTyping, setIsTyping] = useState(false);

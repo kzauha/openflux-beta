@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { useClerk, useUser } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -14,10 +14,16 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { User, LayoutDashboard, LogOut } from 'lucide-react';
 
 export default function UserMenu() {
-    const { user } = useUser();
-    const { signOut } = useClerk();
+    const router = useRouter();
 
-    if (!user) return null;
+    // TODO: Replace with your own user state management
+    const user = {
+        id: 'demo-user',
+        fullName: 'Demo User',
+        primaryEmailAddress: { emailAddress: 'demo@example.com' },
+        firstName: 'Demo',
+        lastName: 'User'
+    };
 
     const avatarUrl = `https://api.dicebear.com/9.x/dylan/svg?seed=${user.id}`;
     const initials = `${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase();
@@ -71,7 +77,7 @@ export default function UserMenu() {
                 <DropdownMenuSeparator className="bg-white/10" />
 
                 <DropdownMenuItem
-                    onClick={() => signOut()}
+                    onClick={() => router.push('/')}
                     className="cursor-pointer flex items-center gap-3 px-3 py-2 text-red-400 hover:text-red-300 hover:bg-red-500/10 focus:bg-red-500/10 focus:text-red-300"
                 >
                     <LogOut size={16} />
